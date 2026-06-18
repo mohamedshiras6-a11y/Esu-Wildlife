@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", sans-serif;
+  --font-mono: "Space Grotesk", ui-monospace, monospace;
+
+  /* Accent Colors from the Brand Identity guidelines */
+  --color-primary: #012d1d; /* Forest Deep */
+  --color-primary-container: #1b4332;
+  --color-secondary: #7d5800; /* Ochre */
+  --color-secondary-container: #ffb702; /* Sun Flare */
+  --color-secondary-fixed: #ffdea9;
+  --color-tertiary: #002a38;
+  --color-tertiary-container: #004155;
+  --color-background: #fff8f5; /* Parchment Warm White */
+  --color-on-surface: #28180b; /* Field Brown deep tone */
+  --color-on-surface-variant: #414844; /* Charcoal grey */
+  --color-surface: #fff8f5;
+  --color-surface-container: #ffeadc;
+  --color-surface-container-high: #ffe3cf;
+  --color-surface-container-highest: #fbddc7;
+  --color-outline: #717973;
+
+  /* Explicit Brand Theme Colors Aliases for Tailwind 4 compilation */
+  --color-brand-primary: #012d1d;
+  --color-brand-primary-container: #1b4332;
+  --color-brand-secondary: #7d5800;
+  --color-brand-secondary-container: #ffb702;
+  --color-brand-bg: #fff8f5;
+  --color-brand-neutral: #28180b;
+  --color-brand-neutral-variant: #414844;
+  --color-brand-surface-card: #fff8f5;
+  --color-brand-surface-container: #ffeadc;
+  --color-brand-surface-container-high: #ffe3cf;
+  --color-brand-surface-container-highest: #fbddc7;
+  --color-brand-outline: #717973;
+}
+
+/* Brutalist offset blocks */
+.brutal-shadow {
+  box-shadow: 4px 4px 0px 0px #28180b;
+}
+
+.brutal-shadow-large {
+  box-shadow: 6px 6px 0px 0px #28180b;
+}
+
+.brutal-shadow-hover {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-shadow-hover:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0px 0px #28180b;
+}
+
+.brutal-shadow-hover:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #28180b;
+}
+
+/* Recycled paper and noise overlay */
+.paper-texture {
+  background-image: url("https://www.transparenttextures.com/patterns/recycled-paper.png");
+  background-blend-mode: multiply;
+}
+
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Organic hand-crafted polygon cuts */
+.organic-clip {
+  clip-path: polygon(1.5% 0%, 98.5% 2.5%, 100% 96%, 3.5% 100%, 0% 8%);
+}
+
+.torn-edge {
+  clip-path: polygon(
+    0% 0%, 
+    100% 0%, 
+    100% 95%, 
+    95% 93%, 
+    90% 96%, 
+    85% 92%, 
+    80% 94%, 
+    75% 91%, 
+    70% 95%, 
+    65% 92%, 
+    60% 94%, 
+    55% 91%, 
+    50% 95%, 
+    45% 92%, 
+    40% 94%, 
+    35% 91%, 
+    30% 95%, 
+    25% 92%, 
+    20% 94%, 
+    15% 91%, 
+    10% 95%, 
+    5% 92%, 
+    0% 94%
+  );
+}
+
+.organic-blob {
+  clip-path: polygon(8% 12%, 92% 4%, 97% 88%, 15% 96%);
+}
+
+/* Seamless no-scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom marquee slider scroll animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

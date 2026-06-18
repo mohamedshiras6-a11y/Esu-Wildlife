@@ -1,0 +1,6 @@
+{
+  "name": "ESU Wildlife Club",
+  "description": "An interactive wildlife logging and expedition portal featuring high-fidelity journals, real-time command logs, research telemetry, and custom topographical maps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
